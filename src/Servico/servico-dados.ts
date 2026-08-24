@@ -3,7 +3,7 @@ import type { transacaoNorm } from "../Componetes/FormTransacao";
 
 export function pegarNomeUser(): string{ 
     const nome =  localStorage.getItem("nomeUsuario");
-    return nome ? nome : "";
+    return nome ? JSON.parse(nome) : "";
 }
 
 export function cadastrarNome(nome:string,setNome: Dispatch<SetStateAction<string>>):void {

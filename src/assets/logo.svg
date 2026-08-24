@@ -1,0 +1,11 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo -->
+  <rect width="120" height="120" rx="20" fill="#0d1f14"/>
+
+  <!-- Ícone de carteira (estilo MUI AccountBalanceWalletOutlined) -->
+  <g transform="translate(30, 34)" fill="none" stroke="#39ff6a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 14H10a6 6 0 0 0-6 6v24a6 6 0 0 0 6 6h44a6 6 0 0 0 6-6V20a6 6 0 0 0-6-6Z"/>
+    <path d="M4 22h56"/>
+    <path d="M40 34a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z" fill="#39ff6a"/>
+  </g>
+</svg>

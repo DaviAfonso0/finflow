@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+
+@theme {
+  /* ---------------------------------- */
+  /* TIPOGRAFIA                         */
+  /* ---------------------------------- */
+  --font-titulo:  "Space Grotesk", sans-serif; /* títulos, saudação, saldo em destaque */
+  --font-texto:   "Inter", sans-serif;          /* textos gerais, labels, menu, tabela */
+  --font-numero:  "JetBrains Mono", monospace;  /* valores em R$, datas, números */
+
+  /* ---------------------------------- */
+  /* COR DE MARCA (verde) — logo, botão principal, ícone ativo da sidebar */
+  /* ---------------------------------- */
+  --color-marca-50:  #E1F5EE; /* fundo bem suave, hover leve */
+  --color-marca-100: #9FE1CB;
+  --color-marca-200: #5DCAA5; /* detalhes, ícones secundários */
+  --color-marca-300: #3ABA8E;
+  --color-marca-400: #1D9E75; /* verde principal da marca */
+  --color-marca-500: #158764;
+  --color-marca-600: #0F6E56; /* botão "Nova transação", links ativos */
+  --color-marca-700: #0B3B2E; /* fundo do favicon/logo */
+  --color-marca-800: #085041;
+  --color-marca-900: #04342C;
+
+  /* ---------------------------------- */
+  /* SUPERFÍCIES — camadas do dark mode */
+  /* ---------------------------------- */
+  /* DARK MODE */
+
+  --color-fundo-base: #0B0B0B;        /* fundo geral da página */
+
+  --color-fundo-superficie: #16171A;  /* cards, sidebar, tabela */
+
+  --color-fundo-elevado: #1E2023;     /* modais, dropdowns, popovers */
+
+  --color-fundo-hover: #26282C;       /* hover em itens de lista/menu */
+
+
+  /* LIGHT MODE */
+
+  --color-light-fundo-base: #F5F6F8;        /* fundo geral da página */
+
+  --color-light-fundo-superficie: #FFFFFF;  /* cards, sidebar, tabela */
+
+  --color-light-fundo-elevado: #FFFFFF;     /* modais, dropdowns, popovers */
+
+  --color-light-fundo-hover: #E9ECF0;       /* hover em itens de lista/menu */
+
+  /* ---------------------------------- */
+  /* TEXTO */
+  /* ---------------------------------- */
+  --color-texto-primario:   #F5F5F4; /* títulos e valores principais */
+  --color-texto-secundario: #A1A1AA; /* labels, descrições, legendas */
+  --color-texto-fraco:      #6B6B70; /* placeholders, dicas, textos de apoio */
+
+  /* ---------------------------------- */
+  /* BORDAS */
+  /* ---------------------------------- */
+  --color-borda:       #26282C; /* borda padrão de cards e inputs */
+  --color-borda-forte: #34363B; /* borda em hover ou foco */
+
+  /* ---------------------------------- */
+  /* RECEITA (positivo) — badges, valores e ícones de entrada de dinheiro */
+  /* ---------------------------------- */
+  --color-receita-fundo: #0F2A22; /* fundo do badge "Receita" */
+  --color-receita-texto: #4ADE80; /* texto e valor de receita (+ R$) */
+
+  /* ---------------------------------- */
+  /* DESPESA (negativo) — badges, valores e ícones de saída de dinheiro */
+  /* ---------------------------------- */
+  --color-despesa-fundo: #2B1414; /* fundo do badge "Despesa" */
+  --color-despesa-texto: #F87171; /* texto e valor de despesa (- R$) */
+
+  /* ---------------------------------- */
+  /* ALERTA / ATENÇÃO — avisos, saldo baixo, limites estourados */
+  /* ---------------------------------- */
+  --color-alerta-fundo: #2B2210;
+  --color-alerta-texto: #FBBF24;
+
+  /* ---------------------------------- */
+  /* CORES DAS CATEGORIAS — gráfico de pizza/donut e legendas */
+  /* ---------------------------------- */
+  --color-cat-moradia:      #378ADD; /* azul */
+  --color-cat-alimentacao:  #D85A30; /* coral */
+  --color-cat-transporte:   #1D9E75; /* verde */
+  --color-cat-saude:        #EDA100; /* âmbar */
+  --color-cat-academia:     #D4537E; /* rosa */
+  --color-cat-lazer:        #7F77DD; /* roxo */
+  --color-cat-assinaturas:  #5DCAA5; /* verde-água */
+  --color-cat-salario:      #4ADE80; /* verde receita */
+  --color-cat-outros:       #888780; /* cinza */
+}
+
+*{
+  box-sizing: border-box;
+}
+body{
+  height: 100vh;
+  font-family: var(--font-texto);
+  background-color: var(--color-fundo-base);
+  font-size: 16px;
+
+}
+
+.conteudo-principal{
+  display: grid;
+  grid-template-areas: 
+  "sidebar main"
+  ;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: 1fr;
+}
+
+.sidebar{
+  grid-area: sidebar;
+}
+
+.main{
+  grid-area: main;
+}
+
+.dark{
+  background-color: var(--color-fundo-base);
+  color: white;
+}
+
+.light{
+  background-color: var(--color-light-fundo-base);
+  color: black;
+  
+}

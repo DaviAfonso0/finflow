@@ -22,9 +22,7 @@ function InicioNome({
 }) {
 
     const [nome, setNome] = useState<string>("");
-
     const [tema] = useState(servico.pegarTema());
-
     const navigate = useNavigate();
 
 
@@ -46,13 +44,14 @@ function InicioNome({
         <div
             className={`
                 ${tema}
-                min-h-screen
+                h-dvh
+                overflow-hidden
                 flex
                 flex-col
                 justify-center
                 items-center
                 px-4
-                py-6
+                py-2
                 gap-6
             `}
         >
@@ -202,7 +201,7 @@ function InicioNome({
                                 text-center
                                 p-2
                                 sm:p-2
-                                text-sm
+                                text-[16px]
                                 sm:text-base
                                 w-full
                                 font-medium
@@ -213,11 +212,11 @@ function InicioNome({
 
                         <ArrowRightAltIcon
                             className="
-                                    absolute!
-                                    top-1/2!
-                                    right-[27%]!
-                                    sm:right-[34%]!
-                                    -translate-y-1/2!
+                                absolute!
+                                top-1/2!
+                                right-[27%]!
+                                sm:right-[34%]!
+                                -translate-y-1/2!
                             "
                             sx={{
                                 color: "black",
@@ -226,7 +225,6 @@ function InicioNome({
                         />
 
                     </div>
-
 
                 </form>
 

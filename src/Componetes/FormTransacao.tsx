@@ -1,6 +1,7 @@
 import ClearIcon from '@mui/icons-material/Clear';
 
 import {
+    useEffect,
     useState,
     type Dispatch,
     type SetStateAction
@@ -12,23 +13,38 @@ import * as servico from "../Servico/servico-dados";
 
 
 export type transacaoNorm = {
+
     id: string;
+
     descricao: string;
+
     valor: number | "";
+
     data: string | "";
+
     receita: false | string;
+
     despesa: false | string;
+
     categoria: string;
+
     observacao: string;
+
 };
 
 
 function FormTransacao({
+
     setTransacaoOverlay,
+
     setTransacao
+
 }: {
+
     setTransacaoOverlay: Dispatch<SetStateAction<boolean>>,
+
     setTransacao: Dispatch<SetStateAction<transacaoNorm[]>>
+
 }) {
 
     const [descricao, setDescricao] = useState("");
@@ -46,25 +62,52 @@ function FormTransacao({
     const [observacao, setObservacao] = useState("");
 
 
+    /*
+     * Impede o body da página de ter uma segunda rolagem
+     * enquanto o modal estiver aberto.
+     */
+    useEffect(() => {
+
+        document.body.style.overflow = "hidden";
+
+        return () => {
+
+            document.body.style.overflow = "";
+
+        };
+
+    }, []);
+
+
     const enviarForm: SubmitEventHandler<HTMLFormElement> = (e) => {
 
         e.preventDefault();
 
         const novaTransacao: transacaoNorm = {
+
             id: crypto.randomUUID(),
+
             descricao,
+
             valor,
+
             data,
+
             receita,
+
             despesa,
+
             categoria,
+
             observacao
+
         };
 
         servico.adicionarTransacao(
             novaTransacao,
             setTransacao
         );
+
     };
 
 
@@ -72,14 +115,15 @@ function FormTransacao({
 
         <div
             className="
+                fixed
+                inset-0
+                z-1000
                 flex
                 justify-center
                 items-start
-                fixed
-                z-1000
-                inset-0
-                bg-black/60
                 overflow-y-auto
+                overscroll-contain
+                bg-black/60
                 py-0
                 sm:py-5
             "
@@ -89,8 +133,9 @@ function FormTransacao({
                 className="
                     bg-fundo-elevado
                     w-full
-                    h-screen
+                    min-h-screen
                     sm:w-150
+                    sm:min-h-0
                     sm:h-auto
                     p-4
                     rounded-none
@@ -98,7 +143,14 @@ function FormTransacao({
                 "
             >
 
-                <section className="flex items-center justify-between text-white">
+                <section
+                    className="
+                        flex
+                        items-center
+                        justify-between
+                        text-white
+                    "
+                >
 
                     <div>
 
@@ -118,7 +170,11 @@ function FormTransacao({
                         onClick={() => setTransacaoOverlay(false)}
                     >
 
-                        <ClearIcon sx={{ fontSize: "30px" }} />
+                        <ClearIcon
+                            sx={{
+                                fontSize: "30px"
+                            }}
+                        />
 
                     </button>
 
@@ -206,9 +262,7 @@ function FormTransacao({
                                         setValor(
                                             e.target.value === ""
                                                 ? ""
-                                                : Number(
-                                                    e.target.value
-                                                )
+                                                : Number(e.target.value)
                                         )
                                     }
                                     className="
@@ -303,7 +357,6 @@ function FormTransacao({
                                     font-medium
                                     cursor-pointer
                                     transition
-
                                     ${
                                         receita !== false
                                             ? "border-emerald-400 bg-emerald-900/60 text-emerald-300"
@@ -330,7 +383,6 @@ function FormTransacao({
                                     font-medium
                                     cursor-pointer
                                     transition
-
                                     ${
                                         despesa !== false
                                             ? "border-red-400 bg-red-900/60 text-red-300"
@@ -510,7 +562,9 @@ function FormTransacao({
             </div>
 
         </div>
+
     );
 }
+
 
 export default FormTransacao;

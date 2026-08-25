@@ -1,21 +1,78 @@
-import { useState } from "react";
-import CadastroNome from "./Componetes/Cadastro-Nome";
-import * as servico from "./Servico/servico-dados"
-import TelaPrincipal from "./Componetes/Tela-Principal";
-import { Route, Routes } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-function App(){
-  const [nome,setNome] = useState(servico.pegarNomeUser());
-  const [transacao,setTransacao] = useState(servico.pegarTransacao());
-  const [tema,setTema] = useState(servico.pegarTema())
-  return(
-    <div>
-      <Routes>
-          <Route path="/" element={<CadastroNome setNomeAtualizar={setNome}/> }></Route>
-          <Route path="/inicio/*" element={<TelaPrincipal nome={nome} transacao={transacao} setTransacao={setTransacao} setNome={setNome} tema={tema} setTema={setTema}/>}></Route>
-      </Routes>
-    </div>
-  )
+import CadastroNome from "./Componetes/Cadastro-Nome";
+
+import * as servico from "./Servico/servico-dados";
+
+import TelaPrincipal from "./Componetes/Tela-Principal";
+
+import {
+    Route,
+    Routes,
+    useLocation
+} from "react-router-dom";
+
+
+function App() {
+
+    const [nome, setNome] = useState(
+        servico.pegarNomeUser()
+    );
+
+    const [transacao, setTransacao] = useState(
+        servico.pegarTransacao()
+    );
+
+    const [tema, setTema] = useState(
+        servico.pegarTema()
+    );
+
+
+    // Pega a rota atual
+    const { pathname } = useLocation();
+
+
+    // Sempre que mudar de rota, volta para o topo
+    useEffect(() => {
+
+        window.scrollTo(0, 0);
+
+    }, [pathname]);
+
+
+    return (
+
+        <div>
+
+            <Routes>
+
+                <Route
+                    path="/"
+                    element={
+                        <CadastroNome
+                            setNomeAtualizar={setNome}
+                        />
+                    }
+                />
+
+                <Route
+                    path="/inicio/*"
+                    element={
+                        <TelaPrincipal
+                            nome={nome}
+                            transacao={transacao}
+                            setTransacao={setTransacao}
+                            setNome={setNome}
+                            tema={tema}
+                            setTema={setTema}
+                        />
+                    }
+                />
+
+            </Routes>
+
+        </div>
+    );
 }
 
 export default App;

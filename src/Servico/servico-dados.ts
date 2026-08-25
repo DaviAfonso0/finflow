@@ -13,7 +13,6 @@ export function cadastrarNome(nome:string,setNome: Dispatch<SetStateAction<strin
 }
 
 
-
 export function pegarTransacao(): transacaoNorm[]{
     const transacoes = localStorage.getItem("transacao");
     return transacoes ? JSON.parse(transacoes) : [];

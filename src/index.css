@@ -130,3 +130,20 @@ body{
   color: black;
   
 }
+
+.sidebarMobile{
+  display:none;
+}
+
+@media (max-width: 1260px){
+  .conteudo-principal{   
+    grid-template-columns: 1fr;
+    grid-template-areas: "main";
+  }
+  .sidebarPc{
+    display: none;
+  }
+  .sidebarMobile{
+    display: block;
+  }
+}

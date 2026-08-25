@@ -1,6 +1,10 @@
 import ClearIcon from '@mui/icons-material/Clear';
 
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import {
+    useState,
+    type Dispatch,
+    type SetStateAction
+} from 'react';
 
 import { type SubmitEventHandler } from 'react';
 
@@ -17,6 +21,7 @@ export type transacaoNorm = {
     categoria: string;
     observacao: string;
 };
+
 
 function FormTransacao({
     setTransacaoOverlay,
@@ -40,6 +45,7 @@ function FormTransacao({
 
     const [observacao, setObservacao] = useState("");
 
+
     const enviarForm: SubmitEventHandler<HTMLFormElement> = (e) => {
 
         e.preventDefault();
@@ -55,8 +61,12 @@ function FormTransacao({
             observacao
         };
 
-        servico.adicionarTransacao(novaTransacao, setTransacao);
+        servico.adicionarTransacao(
+            novaTransacao,
+            setTransacao
+        );
     };
+
 
     return (
 
@@ -79,7 +89,9 @@ function FormTransacao({
                 className="
                     bg-fundo-elevado
                     w-full
+                    h-screen
                     sm:w-150
+                    sm:h-auto
                     p-4
                     rounded-none
                     sm:rounded-lg
@@ -111,6 +123,7 @@ function FormTransacao({
                     </button>
 
                 </section>
+
 
                 <form
                     onSubmit={enviarForm}
@@ -167,6 +180,7 @@ function FormTransacao({
 
                     </div>
 
+
                     <div className="grid grid-cols-2 gap-x-5">
 
                         <div>
@@ -192,7 +206,9 @@ function FormTransacao({
                                         setValor(
                                             e.target.value === ""
                                                 ? ""
-                                                : Number(e.target.value)
+                                                : Number(
+                                                    e.target.value
+                                                )
                                         )
                                     }
                                     className="
@@ -215,6 +231,7 @@ function FormTransacao({
                             </label>
 
                         </div>
+
 
                         <div>
 
@@ -260,6 +277,7 @@ function FormTransacao({
 
                     </div>
 
+
                     <div className="flex flex-col gap-y-1.5">
 
                         <h3 className="text-sm font-medium">
@@ -272,8 +290,11 @@ function FormTransacao({
                                 type="button"
                                 value="Receita"
                                 onClick={() => {
+
                                     setReceita("Receita");
+
                                     setDespesa(false);
+
                                 }}
                                 className={`
                                     border
@@ -282,6 +303,7 @@ function FormTransacao({
                                     font-medium
                                     cursor-pointer
                                     transition
+
                                     ${
                                         receita !== false
                                             ? "border-emerald-400 bg-emerald-900/60 text-emerald-300"
@@ -290,12 +312,16 @@ function FormTransacao({
                                 `}
                             />
 
+
                             <input
                                 type="button"
                                 value="Despesa"
                                 onClick={() => {
+
                                     setDespesa("Despesa");
+
                                     setReceita(false);
+
                                 }}
                                 className={`
                                     border
@@ -304,6 +330,7 @@ function FormTransacao({
                                     font-medium
                                     cursor-pointer
                                     transition
+
                                     ${
                                         despesa !== false
                                             ? "border-red-400 bg-red-900/60 text-red-300"
@@ -315,6 +342,7 @@ function FormTransacao({
                         </div>
 
                     </div>
+
 
                     <div className="flex flex-col gap-y-1.5">
 
@@ -391,6 +419,7 @@ function FormTransacao({
 
                     </div>
 
+
                     <div className="flex flex-col gap-y-1.5">
 
                         <div className="flex items-center gap-x-2 text-sm">
@@ -407,6 +436,7 @@ function FormTransacao({
                             </span>
 
                         </div>
+
 
                         <textarea
                             id="i-obs"
@@ -432,6 +462,7 @@ function FormTransacao({
 
                     </div>
 
+
                     <div className="flex justify-end gap-x-3 pt-1">
 
                         <input
@@ -453,6 +484,7 @@ function FormTransacao({
                                 setTransacaoOverlay(false)
                             }
                         />
+
 
                         <input
                             type="submit"

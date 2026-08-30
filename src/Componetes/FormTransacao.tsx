@@ -32,18 +32,27 @@ export type transacaoNorm = {
 
 };
 
+export type DadosUsuario = {
+    nome: string;
+    transacoes:transacaoNorm[];
+}
+
 
 function FormTransacao({
 
     setTransacaoOverlay,
 
-    setTransacao
+    setTransacao,
+
+    nome
 
 }: {
 
     setTransacaoOverlay: Dispatch<SetStateAction<boolean>>,
 
-    setTransacao: Dispatch<SetStateAction<transacaoNorm[]>>
+    setTransacao: Dispatch<SetStateAction<transacaoNorm[]>>,
+
+    nome:string
 
 }) {
 
@@ -105,7 +114,8 @@ function FormTransacao({
 
         servico.adicionarTransacao(
             novaTransacao,
-            setTransacao
+            setTransacao,
+            nome
         );
 
     };

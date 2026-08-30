@@ -12,7 +12,6 @@ import {
     useLocation
 } from "react-router-dom";
 
-
 function App() {
 
     const [nome, setNome] = useState(
@@ -20,28 +19,27 @@ function App() {
     );
 
     const [transacao, setTransacao] = useState(
-        servico.pegarTransacao()
+        servico.pegarTransacao(nome)
     );
+
+    const selecionarUsuario = (nomeNovo: string) => {
+        setNome(nomeNovo);
+        setTransacao(servico.pegarTransacao(nomeNovo));
+    };
 
     const [tema, setTema] = useState(
         servico.pegarTema()
     );
 
-
     // Pega a rota atual
     const { pathname } = useLocation();
 
-
     // Sempre que mudar de rota, volta para o topo
     useEffect(() => {
-
         window.scrollTo(0, 0);
-
     }, [pathname]);
 
-
     return (
-
         <div>
 
             <Routes>
@@ -50,7 +48,7 @@ function App() {
                     path="/"
                     element={
                         <CadastroNome
-                            setNomeAtualizar={setNome}
+                            selecionarUsuario={selecionarUsuario}
                         />
                     }
                 />

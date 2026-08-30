@@ -151,6 +151,7 @@ function ConteudoPrincipal({
                 <FormTransacao
                     setTransacaoOverlay={setTransacaoOverlay}
                     setTransacao={setTransacao}
+                    nome={nome}
                 />
             )}
 

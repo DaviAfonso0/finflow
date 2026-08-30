@@ -1,7 +1,5 @@
 import {
-    useState,
-    type Dispatch,
-    type SetStateAction
+    useState
 } from "react";
 
 import logo from "../assets/logo.svg";
@@ -14,17 +12,19 @@ import * as servico from "../Servico/servico-dados";
 
 import { useNavigate } from "react-router-dom";
 
-
 function InicioNome({
-    setNomeAtualizar
+    selecionarUsuario
 }: {
-    setNomeAtualizar: Dispatch<SetStateAction<string>>
+    selecionarUsuario: (nome: string) => void
 }) {
 
     const [nome, setNome] = useState<string>("");
-    const [tema] = useState(servico.pegarTema());
-    const navigate = useNavigate();
 
+    const [tema] = useState(
+        servico.pegarTema()
+    );
+
+    const navigate = useNavigate();
 
     const enviarForm: SubmitEventHandler<HTMLFormElement> = (e) => {
 
@@ -32,27 +32,26 @@ function InicioNome({
 
         servico.cadastrarNome(
             nome,
-            setNomeAtualizar
+            selecionarUsuario
         );
 
         navigate("/inicio/dashboard");
     };
 
-
     return (
-
         <div
             className={`
                 ${tema}
                 h-dvh
+                min-h-0
                 overflow-hidden
                 flex
                 flex-col
                 justify-center
                 items-center
                 px-4
-                py-2
-                gap-6
+                gap-4
+                sm:gap-6
             `}
         >
 
@@ -60,10 +59,12 @@ function InicioNome({
                 className="
                     flex
                     flex-col
-                    gap-y-2
+                    gap-y-1
+                    sm:gap-y-2
                     text-center
                     w-full
                     max-w-md
+                    shrink-0
                 "
             >
 
@@ -105,11 +106,11 @@ function InicioNome({
 
             </section>
 
-
             <section
                 className="
                     w-full
                     max-w-md
+                    shrink-0
                 "
             >
 
@@ -118,7 +119,8 @@ function InicioNome({
                     className="
                         flex
                         flex-col
-                        gap-y-4
+                        gap-y-3
+                        sm:gap-y-4
                         text-texto-secundario
                     "
                 >
@@ -172,7 +174,7 @@ function InicioNome({
                                     rounded-xl
                                     p-2
                                     pl-3
-                                    text-sm
+                                    text-[16px]
                                     sm:text-[16px]
                                     w-full
                                     focus:border-[#0D1F14]
@@ -183,7 +185,6 @@ function InicioNome({
                         </label>
 
                     </div>
-
 
                     <div className="relative">
 
@@ -201,7 +202,7 @@ function InicioNome({
                                 text-center
                                 p-2
                                 sm:p-2
-                                text-[16px]
+                                text-sm
                                 sm:text-base
                                 w-full
                                 font-medium
@@ -228,7 +229,6 @@ function InicioNome({
 
                 </form>
 
-
                 <p
                     className={`
                         ${
@@ -237,7 +237,8 @@ function InicioNome({
                                 : "text-black"
                         }
                         text-center
-                        mt-4
+                        mt-3
+                        sm:mt-4
                         px-2
                         text-[11px]
                         sm:text-sm
@@ -251,6 +252,5 @@ function InicioNome({
         </div>
     );
 }
-
 
 export default InicioNome;

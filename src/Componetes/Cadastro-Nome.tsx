@@ -12,6 +12,7 @@ import * as servico from "../Servico/servico-dados";
 
 import { useNavigate } from "react-router-dom";
 
+
 function InicioNome({
     selecionarUsuario
 }: {
@@ -26,6 +27,7 @@ function InicioNome({
 
     const navigate = useNavigate();
 
+
     const enviarForm: SubmitEventHandler<HTMLFormElement> = (e) => {
 
         e.preventDefault();
@@ -36,22 +38,26 @@ function InicioNome({
         );
 
         navigate("/inicio/dashboard");
+
     };
 
+
     return (
+
         <div
             className={`
                 ${tema}
+                fixed
+                inset-0
+                w-full
                 h-dvh
-                min-h-0
+                max-w-full
                 overflow-hidden
                 flex
                 flex-col
                 justify-center
                 items-center
                 px-4
-                gap-4
-                sm:gap-6
             `}
         >
 
@@ -64,6 +70,7 @@ function InicioNome({
                     text-center
                     w-full
                     max-w-md
+                    min-w-0
                     shrink-0
                 "
             >
@@ -79,16 +86,19 @@ function InicioNome({
                     "
                 />
 
+
                 <h1
                     className="
                         text-2xl
                         sm:text-3xl
                         font-titulo
                         font-bold
+                        wrap-break-word
                     "
                 >
                     Bem-Vindo ao finflow
                 </h1>
+
 
                 <p
                     className={`
@@ -99,6 +109,7 @@ function InicioNome({
                         }
                         text-xs
                         sm:text-base
+                        wrap-break-word
                     `}
                 >
                     Antes de começar, como podemos te chamar?
@@ -106,11 +117,15 @@ function InicioNome({
 
             </section>
 
+
             <section
                 className="
                     w-full
                     max-w-md
+                    min-w-0
                     shrink-0
+                    mt-3
+                    sm:mt-4
                 "
             >
 
@@ -122,10 +137,11 @@ function InicioNome({
                         gap-y-3
                         sm:gap-y-4
                         text-texto-secundario
+                        w-full
                     "
                 >
 
-                    <div>
+                    <div className="w-full min-w-0">
 
                         <label
                             htmlFor="inome"
@@ -134,6 +150,7 @@ function InicioNome({
                                 flex-col
                                 items-start
                                 gap-y-1
+                                w-full
                             "
                         >
 
@@ -152,6 +169,7 @@ function InicioNome({
                             >
                                 Seu Nome:
                             </p>
+
 
                             <input
                                 value={nome}
@@ -175,8 +193,8 @@ function InicioNome({
                                     p-2
                                     pl-3
                                     text-[16px]
-                                    sm:text-[16px]
                                     w-full
+                                    min-w-0
                                     focus:border-[#0D1F14]
                                 `}
                                 required
@@ -186,7 +204,8 @@ function InicioNome({
 
                     </div>
 
-                    <div className="relative">
+
+                    <div className="relative w-full min-w-0">
 
                         <input
                             type="submit"
@@ -201,7 +220,6 @@ function InicioNome({
                                 rounded-xl
                                 text-center
                                 p-2
-                                sm:p-2
                                 text-sm
                                 sm:text-base
                                 w-full
@@ -210,6 +228,7 @@ function InicioNome({
                                 hover:opacity-90
                             `}
                         />
+
 
                         <ArrowRightAltIcon
                             className="
@@ -229,6 +248,7 @@ function InicioNome({
 
                 </form>
 
+
                 <p
                     className={`
                         ${
@@ -242,6 +262,7 @@ function InicioNome({
                         px-2
                         text-[11px]
                         sm:text-sm
+                        wrap-break-word
                     `}
                 >
                     Usamos isso apenas para personalizar sua experiência.
@@ -250,7 +271,10 @@ function InicioNome({
             </section>
 
         </div>
+
     );
+
 }
+
 
 export default InicioNome;

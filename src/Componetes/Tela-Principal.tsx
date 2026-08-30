@@ -57,6 +57,8 @@ function TelaPrincipal({
                     max-w-full
                     min-w-0
                     overflow-x-hidden
+                    pb-28
+                    lg:pb-0
                 "
             >
 

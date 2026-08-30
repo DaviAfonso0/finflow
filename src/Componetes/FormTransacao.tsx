@@ -118,6 +118,14 @@ function FormTransacao({
             nome
         );
 
+        setDescricao("");
+        setValor("");
+        setData("");
+        setReceita(false);
+        setDespesa(false);
+        setCategoria("");
+        setObservacao("");
+
     };
 
 
